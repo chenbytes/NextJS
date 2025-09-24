@@ -1,0 +1,97 @@
+{
+  "_GameLayout-HdemgvYP.js": {
+    "file": "assets/GameLayout-HdemgvYP.js",
+    "name": "GameLayout",
+    "imports": [
+      "resources/js/app.jsx"
+    ]
+  },
+  "resources/js/Pages/About.jsx": {
+    "file": "assets/About-EAURaWhh.js",
+    "name": "About",
+    "src": "resources/js/Pages/About.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_GameLayout-HdemgvYP.js"
+    ]
+  },
+  "resources/js/Pages/Feed.jsx": {
+    "file": "assets/Feed-S4TGuOzO.js",
+    "name": "Feed",
+    "src": "resources/js/Pages/Feed.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_GameLayout-HdemgvYP.js"
+    ]
+  },
+  "resources/js/Pages/Home.jsx": {
+    "file": "assets/Home-B4UGYMbB.js",
+    "name": "Home",
+    "src": "resources/js/Pages/Home.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_GameLayout-HdemgvYP.js"
+    ]
+  },
+  "resources/js/Pages/Impostor.jsx": {
+    "file": "assets/Impostor-Bll4P8fE.js",
+    "name": "Impostor",
+    "src": "resources/js/Pages/Impostor.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_GameLayout-HdemgvYP.js"
+    ]
+  },
+  "resources/js/Pages/Memory.jsx": {
+    "file": "assets/Memory-ClzcdKRU.js",
+    "name": "Memory",
+    "src": "resources/js/Pages/Memory.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_GameLayout-HdemgvYP.js"
+    ]
+  },
+  "resources/js/Pages/Puzzle.jsx": {
+    "file": "assets/Puzzle-BC6qfcgK.js",
+    "name": "Puzzle",
+    "src": "resources/js/Pages/Puzzle.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_GameLayout-HdemgvYP.js"
+    ]
+  },
+  "resources/js/Pages/Quiz.jsx": {
+    "file": "assets/Quiz-B5dtp_Ok.js",
+    "name": "Quiz",
+    "src": "resources/js/Pages/Quiz.jsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "resources/js/app.jsx",
+      "_GameLayout-HdemgvYP.js"
+    ]
+  },
+  "resources/js/app.jsx": {
+    "file": "assets/app-DJOEqNrp.js",
+    "name": "app",
+    "src": "resources/js/app.jsx",
+    "isEntry": true,
+    "dynamicImports": [
+      "resources/js/Pages/About.jsx",
+      "resources/js/Pages/Feed.jsx",
+      "resources/js/Pages/Home.jsx",
+      "resources/js/Pages/Impostor.jsx",
+      "resources/js/Pages/Memory.jsx",
+      "resources/js/Pages/Puzzle.jsx",
+      "resources/js/Pages/Quiz.jsx"
+    ],
+    "css": [
+      "assets/app-CT-HzmJe.css"
+    ]
+  }
+}

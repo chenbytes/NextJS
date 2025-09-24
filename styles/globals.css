@@ -1,0 +1,51 @@
+/* Global styles for Jack, Fetch! */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 15, 23, 42;
+  --background-start-rgb: 255, 255, 255;
+  --background-end-rgb: 239, 246, 255;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --foreground-rgb: 255, 255, 255;
+    --background-start-rgb: 15, 23, 42;
+    --background-end-rgb: 30, 41, 59;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html,
+body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  /* Let GameLayout handle the background */
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}
+
+/* Custom cursor for dog theme */
+body {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cellipse cx='12' cy='14' rx='7' ry='7' fill='%233B82F6'/%3E%3Cellipse cx='5' cy='8' rx='3' ry='4' fill='%233B82F6' transform='rotate(-20 5 8)'/%3E%3Cellipse cx='19' cy='8' rx='3' ry='4' fill='%233B82F6' transform='rotate(20 19 8)'/%3E%3Ccircle cx='10' cy='14' r='1' fill='%23fff'/%3E%3Ccircle cx='14' cy='14' r='1' fill='%23fff'/%3E%3Cellipse cx='12' cy='17' rx='1.2' ry='0.8' fill='%23222'/%3E%3Cpath d='M11 18 Q12 19 13 18' stroke='%23222' stroke-width='0.7' fill='none'/%3E%3C/svg%3E") 12 12, auto;
+}
