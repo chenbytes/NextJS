@@ -26,29 +26,13 @@ export default function Feed() {
     const fetchDogs = async () => {
         try {
             setLoading(true);
-            // Fetch multiple dog images from Dog CEO API
-            const promises = [];
-            for (let i = 0; i < 50; i++) {
-                promises.push(axios.get("https://dog.ceo/api/breeds/image/random"));
-            }
-            const responses = await Promise.all(promises);
-            const dogsData = responses.map((res, index) => {
-                // Extract breed name from URL
-                const urlParts = res.data.message.split("/");
-                const breedIndex = urlParts.findIndex((part) => part === "breeds");
-                let breed = "Dog";
-                if (breedIndex !== -1 && urlParts[breedIndex + 1]) {
-                    breed = urlParts[breedIndex + 1]
-                        .split("-")
-                        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-                        .join(" ");
-                }
-                return {
-                    image: res.data.message,
-                    breed: breed,
-                    id: index,
-                };
-            });
+            // Use our backend API instead of calling Dog CEO directly
+            const response = await axios.get("/api/dog/multiple/50");
+            const dogsData = response.data.map((dog, index) => ({
+                image: dog.image,
+                breed: dog.breed,
+                id: index,
+            }));
             setDogs(dogsData);
         } catch (error) {
             console.error("Error fetching dogs:", error);

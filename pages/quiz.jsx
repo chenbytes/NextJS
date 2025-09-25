@@ -38,69 +38,13 @@ export default function Quiz() {
         setAnimating(false);
         setImageLoaded(false);
 
-        const newMode =
-            Math.random() < 0.5 ? "image-to-breed" : "breed-to-image";
-        setMode(newMode);
         try {
-            if (newMode === "image-to-breed") {
-                // Use fallback API if your custom API doesn't exist
-                const res = await fetch('https://dog.ceo/api/breeds/image/random');
-                const data = await res.json();
-                
-                if (data.status === 'success') {
-                    // Extract breed from URL path
-                    const urlParts = data.message.split('/');
-                    const breedIndex = urlParts.findIndex(part => part === 'breeds') + 1;
-                    const breedPart = urlParts[breedIndex] || 'unknown';
-                    const correctBreed = breedPart.split('-').join(' ');
-                    const image = data.message;
-
-                    // Get list of all breeds for wrong choices
-                    const breedsRes = await fetch('https://dog.ceo/api/breeds/list/all');
-                    const breedsData = await breedsRes.json();
-                    
-                    if (breedsData.status === 'success') {
-                        const allBreeds = Object.keys(breedsData.message)
-                            .map(breed => breed.replace('-', ' '))
-                            .filter(breed => breed !== correctBreed);
-                        
-                        const wrongBreeds = shuffle([...allBreeds]).slice(0, 3);
-                        const allChoices = shuffle([correctBreed, ...wrongBreeds]);
-                        
-                        setDog({ image, breed: correctBreed });
-                        setChoices(allChoices);
-                    }
-                }
-            } else {
-                // For breed-to-image mode, get multiple random images
-                const promises = Array.from({ length: 4 }, () =>
-                    fetch('https://dog.ceo/api/breeds/image/random').then(res => res.json())
-                );
-                
-                const results = await Promise.all(promises);
-                const validResults = results.filter(r => r.status === 'success');
-                
-                if (validResults.length >= 4) {
-                    const correctData = validResults[0];
-                    const urlParts = correctData.message.split('/');
-                    const breedIndex = urlParts.findIndex(part => part === 'breeds') + 1;
-                    const correctBreed = urlParts[breedIndex]?.split('-').join(' ') || 'unknown';
-                    
-                    const allChoices = validResults.slice(0, 4).map((data, index) => {
-                        const urlParts = data.message.split('/');
-                        const breedIndex = urlParts.findIndex(part => part === 'breeds') + 1;
-                        const breed = urlParts[breedIndex]?.split('-').join(' ') || `breed-${index}`;
-                        return {
-                            image: data.message,
-                            breed: breed,
-                            imageLoaded: false
-                        };
-                    });
-                    
-                    setDog({ breed: correctBreed });
-                    setChoices(shuffle(allChoices));
-                }
-            }
+            const res = await axios.get('/api/dog/quiz');
+            const data = res.data;
+            
+            setMode(data.mode);
+            setDog(data.dog);
+            setChoices(data.choices);
         } catch (error) {
             console.error("Error fetching quiz data:", error);
             // Fallback data in case of API failure
@@ -109,6 +53,7 @@ export default function Quiz() {
                 breed: 'golden retriever' 
             });
             setChoices(['golden retriever', 'labrador', 'poodle', 'bulldog']);
+            setMode("image-to-breed");
         }
         setLoading(false);
     };
@@ -659,3 +604,4 @@ export default function Quiz() {
         </GameLayout>
     );
 }
+  

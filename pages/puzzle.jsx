@@ -19,15 +19,9 @@ export default function Puzzle() {
     const fetchDogImage = async () => {
         try {
             setLoading(true);
-            const response = await axios.get("https://dog.ceo/api/breeds/image/random");
-            setDogImage(response.data.message);
-            // Extract breed name from URL if possible, otherwise use "Dog"
-            const urlParts = response.data.message.split('/');
-            const breedIndex = urlParts.findIndex(part => part === 'breeds');
-            const breed = breedIndex !== -1 && urlParts[breedIndex + 1] 
-                ? urlParts[breedIndex + 1].charAt(0).toUpperCase() + urlParts[breedIndex + 1].slice(1)
-                : "Dog";
-            setBreed(breed);
+            const response = await axios.get("/api/dog/random");
+            setDogImage(response.data.image);
+            setBreed(response.data.breed);
         } catch (error) {
             // Fallback to placeholder images if API fails
             const fallback = `https://placedog.net/300/300?random=${Date.now()}`;

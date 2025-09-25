@@ -48,10 +48,6 @@ export default function App({ Component, pageProps }) {
         <>
             <Head>
               <title>Jack, Fetch! - Dog Lover's Game</title>
-                <link
-                    href="https://fonts.googleapis.com/css2?family=Figtree&display=swap"
-                    rel="stylesheet"
-                />
             </Head>
             <BgMusicProvider>
                 <Component {...pageProps} />
@@ -59,4 +55,3 @@ export default function App({ Component, pageProps }) {
         </>
     );
 }
- 

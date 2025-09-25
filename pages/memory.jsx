@@ -41,16 +41,14 @@ export default function Memory() {
             setMatched([]);
             const config = levels[level - 1];
             try {
-                // Fetch multiple dog images for the memory game
-                const promises = [];
-                for (let i = 0; i < config.pairs; i++) {
-                    promises.push(axios.get("https://dog.ceo/api/breeds/image/random"));
-                }
-                const responses = await Promise.all(promises);
-                const dogs = responses.map((res, index) => ({
-                    image: res.data.message,
-                    breed: "Dog", // Dog CEO API doesn't provide breed names easily
-                    id: index
+                // Use the backend API endpoint instead of direct external API calls
+                const response = await axios.get(
+                    `/api/dog/multiple/${config.pairs}`
+                );
+                const dogs = response.data.map((dog, index) => ({
+                    image: dog.image,
+                    breed: dog.breed,
+                    id: index,
                 }));
                 setCards(generateCards(dogs));
             } catch (error) {
@@ -58,7 +56,7 @@ export default function Memory() {
                 const fallbackDogs = Array.from({ length: config.pairs }, (_, i) => ({
                     image: `https://placedog.net/200/200?random=${i}`,
                     breed: "Unknown",
-                    id: i
+                    id: i,
                 }));
                 setCards(generateCards(fallbackDogs));
             }
@@ -219,13 +217,12 @@ export default function Memory() {
                                         isFlipped ? "flipped" : ""
                                     }`}
                                 >
-
                                     <div className="card-face flex items-center justify-center bg-[#BEE3F8] rounded-xl border-2 border-[#3182CE] card-front-3d">
                                         <span className="text-3xl sm:text-4xl">
                                             🐶
                                         </span>
                                     </div>
-                                   
+
                                     <div className="card-face card-back flex items-center justify-center bg-gray-200 rounded-lg border-2 border-green-500">
                                         <img
                                             src={card.image}

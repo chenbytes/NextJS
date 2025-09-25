@@ -29,54 +29,18 @@ export default function DogImpostor() {
         setLoading(true);
 
         try {
-            // Get list of all breeds
-            const breedsResponse = await axios.get(
-                "https://dog.ceo/api/breeds/list/all"
-            );
-            const breeds = Object.keys(breedsResponse.data.message);
+            const response = await axios.get("/api/dog/impostor");
+            const {
+                images: gameImages,
+                impostorIndex: idx,
+                mainBreed: main,
+                impostorBreed: impostor,
+            } = response.data;
 
-            // Select two random breeds
-            const shuffledBreeds = breeds.sort(() => 0.5 - Math.random());
-            const mainBreedName = shuffledBreeds[0];
-            const impostorBreedName = shuffledBreeds[1];
-
-            // Fetch 3-4 images of the main breed
-            const mainBreedImages = await Promise.all([
-                axios.get(
-                    `https://dog.ceo/api/breed/${mainBreedName}/images/random`
-                ),
-                axios.get(
-                    `https://dog.ceo/api/breed/${mainBreedName}/images/random`
-                ),
-                axios.get(
-                    `https://dog.ceo/api/breed/${mainBreedName}/images/random`
-                ),
-            ]);
-
-            // Fetch 1 image of the impostor breed
-            const impostorResponse = await axios.get(
-                `https://dog.ceo/api/breed/${impostorBreedName}/images/random`
-            );
-
-            // Create images array
-            const gameImages = [
-                ...mainBreedImages.map((res) => ({
-                    url: res.data.message,
-                    isImpostor: false,
-                })),
-                { url: impostorResponse.data.message, isImpostor: true },
-            ];
-
-            // Shuffle the images
-            const shuffledImages = gameImages.sort(() => 0.5 - Math.random());
-            const impostorIdx = shuffledImages.findIndex(
-                (img) => img.isImpostor
-            );
-
-            setImages(shuffledImages);
-            setImpostorIndex(impostorIdx);
-            setMainBreed(mainBreedName);
-            setImpostorBreed(impostorBreedName);
+            setImages(gameImages);
+            setImpostorIndex(idx);
+            setMainBreed(main);
+            setImpostorBreed(impostor);
             setRounds((r) => r + 1);
         } catch (error) {
             console.error("Error fetching dogs:", error);
@@ -243,3 +207,4 @@ export default function DogImpostor() {
         </GameLayout>
     );
 }
+
