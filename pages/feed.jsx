@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import GameLayout from "../components/GameLayout";
 import axios from "axios";
-import { useBgMusic } from "../context/BgMusicProvider";
+import { useBgMusic } from "../pages/BgMusicProvider";
 
 export default function Feed() {
     const { clickSoundEnabled } = useBgMusic();

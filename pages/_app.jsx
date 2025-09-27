@@ -1,6 +1,6 @@
 import React from "react";
 import "../styles/globals.css";
-import { BgMusicProvider } from "../context/BgMusicProvider";
+import { BgMusicProvider } from "./BgMusicProvider";
 import GameLayout from "../components/GameLayout";
 import Head from "next/head";
 
@@ -44,13 +44,16 @@ export default function App({ Component, pageProps }) {
         return () => document.removeEventListener("click", handleClick);
     }, []);
 
+    // Use the layout defined at the page level, if available
+    const getLayout = Component.getLayout || ((page) => page);
+
     return (
         <>
             <Head>
               <title>Jack, Fetch! - Dog Lover's Game</title>
             </Head>
             <BgMusicProvider>
-                <Component {...pageProps} />
+                {getLayout(<Component {...pageProps} />)}
             </BgMusicProvider>
         </>
     );

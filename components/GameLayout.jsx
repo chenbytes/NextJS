@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { useBgMusic } from "../context/BgMusicProvider";
+import { useBgMusic } from "../pages/BgMusicProvider";
 
 const PawSVG = ({ className }) => (
     <svg
@@ -79,6 +79,7 @@ export default function GameLayout({ children }) {
                 <div className="ml-auto flex gap-1 sm:gap-2">
                     <Link
                         href="/"
+                        prefetch={true}
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 text-white font-bold shadow hover:bg-white/40 transition"
                     >
                         <span role="img" aria-label="Home" className="text-xl">
@@ -88,6 +89,7 @@ export default function GameLayout({ children }) {
                     </Link>
                     <Link
                         href="/about"
+                        prefetch={true}
                         className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 text-white font-bold shadow hover:bg-white/40 transition"
                     >
                         <span role="img" aria-label="About" className="text-xl">

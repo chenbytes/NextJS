@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Head from "next/head";
-import { useBgMusic } from "../context/BgMusicProvider";
+import { useBgMusic } from "./BgMusicProvider";
 import GameLayout from "../components/GameLayout";
 
 export default function Home() {
@@ -175,25 +175,28 @@ export default function Home() {
                 <title>Jack, Fetch! - Dog Lover's Game</title>
                 <meta name="description" content="A fun interactive game for dog lovers!" />
                 <meta name="viewport" content="width=device-width, initial-scale=1" />
-                <link rel="icon" href="/favicon.ico" />
+                <link rel="icon" href="/favicon.png" />
             </Head>
             <section className="flex flex-col items-center justify-center w-full px-2 sm:px-4 md:px-8">
                 <div className="w-full max-w-2xl text-center mb-4 sm:mb-6 md:mb-10 relative pt-16 sm:pt-0">
-                    <div className="block sm:hidden absolute left-1/2 -translate-x-1/2 -top-4 z-50 w-[90%] max-w-[300px]">
+                    {/* Bubble for mobile */}
+                    <div className="block sm:hidden absolute left-[60%] -translate-x-1/2 -top-4 z-50 w-[90%] max-w-[400px]">
+                        {/* ↑↑ changed max-w-[300px] to max-w-[400px] */}
                         <div className="jack-bubble select-none px-3 py-2 rounded-2xl bg-white/90 shadow-xl border border-blue-100 text-gray-800 text-sm font-medium animate-jackBubbleInMobile mb-4">
                             <span>{renderMessageWithTyping()}</span>
                         </div>
                     </div>
 
+                    {/* Bubble for desktop */}
                     <div
-                        className="hidden sm:block absolute left-1/2 -translate-x-1/2 -top-8 z-20"
+                        className="hidden sm:block absolute left-[65%] -translate-x-1/2 -top-8 z-20"
                         style={{ pointerEvents: "none" }}
                     >
                         <div
                             className="jack-bubble select-none px-5 py-3 rounded-[2rem] bg-white/90 shadow-xl border border-blue-100 text-gray-800 text-base md:text-lg font-medium flex items-center gap-2 animate-jackBubbleIn"
                             style={{
-                                minWidth: "220px",
-                                maxWidth: "320px",
+                                minWidth: "320px", // ↑↑ changed from 220px
+                                maxWidth: "400px", // ↑↑ changed from 320px
                                 transform: "translate(80%, 40%)",
                                 pointerEvents: "auto",
                             }}
@@ -407,3 +410,4 @@ export default function Home() {
         </GameLayout>
     );
 }
+

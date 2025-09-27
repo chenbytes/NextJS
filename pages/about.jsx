@@ -1,26 +1,26 @@
-import React, { useState, useEffect, useRef } from "react";
-import Link from "next/link";
+import React from "react";
 import Head from "next/head";
-import { useBgMusic } from "../context/BgMusicProvider";
 import GameLayout from "../components/GameLayout";
+import Image from "next/image";
 
 export default function About() {
     return (
-        <GameLayout>
+        <>
             <Head>
                 <title>About - Jack, Fetch!</title>
                 <meta name="description" content="Learn about Jack, Fetch! and our mission to bring joy to dog lovers everywhere." />
             </Head>
             <div className="flex flex-col md:flex-row items-center justify-center mt-5 md:mt-10 gap-4 md:gap-8 px-4 md:px-0">
-
-                <div className="w-full md:max-w-2xl bg-white/90 rounded-2xl shadow-2xl p-5 md:p-10 text-center border-4 border-[#219cd9]/20">
+                <div className="w-full md:max-w-6xl flex-[2.5] bg-white/90 rounded-2xl shadow-2xl p-5 md:p-10 text-center border-4 border-[#219cd9]/20">
                     <h2 className="text-2xl md:text-4xl font-extrabold mb-4 md:mb-6 text-[#219cd9] flex items-center justify-center gap-2">
                         About Jack, Fetch!
                     </h2>
                     <div className="mb-4 md:mb-6 flex flex-col items-center">
-                        <img
+                        <Image
                             src="/images/jack.png"
                             alt="Dog Icon"
+                            width={80}
+                            height={80}
                             className="w-16 md:w-20 h-16 md:h-20 mb-3 md:mb-4"
                         />
                         <p className="text-sm md:text-lg text-gray-800 mb-2 font-medium">
@@ -80,13 +80,18 @@ export default function About() {
                         </p>
                     </div>
                 </div>
-                
-                <img
+                <Image
                     src="/images/about.png"
                     alt="About Jack, Fetch!"
-                    className="w-full md:max-w-xl h-auto object-contain rounded-2xl shadow-xl border-4 border-[#219cd9]/20 bg-white p-2 md:p-0"
+                    width={512}
+                    height={512}
+                    className="w-full md:max-w-lg flex-1 h-auto object-contain rounded-2xl shadow-xl border-4 border-[#219cd9]/20 bg-white p-2 md:p-0"
                 />
             </div>
-        </GameLayout>
+        </>
     );
 }
+
+About.getLayout = function getLayout(page) {
+    return <GameLayout>{page}</GameLayout>;
+};

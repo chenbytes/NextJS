@@ -229,8 +229,7 @@ export default function Puzzle() {
                             className="grid mb-8 max-w-md mx-auto bg-white rounded-2xl border-4 border-blue-200 shadow-2xl p-0 relative transition-all duration-300 hover:shadow-blue-200 hover:scale-[1.01] overflow-hidden"
                             style={{
                                 gridTemplateColumns: `repeat(${gridSize}, 1fr)`,
-                                width: 100 * gridSize,
-                                height: 100 * gridSize,
+                                height: "400px",
                                 boxShadow:
                                     "0 8px 32px 0 rgba(31, 38, 135, 0.15) inset",
                             }}
@@ -243,12 +242,8 @@ export default function Puzzle() {
                                               key={idx}
                                               className="aspect-square overflow-hidden select-none bg-white border border-blue-100"
                                               style={{
-                                                  width: 100,
-                                                  height: 100,
                                                   backgroundImage: `url(${dogImage})`,
-                                                  backgroundSize: `${
-                                                      100 * gridSize
-                                                  }px ${100 * gridSize}px`,
+                                                  backgroundSize: `400px 400px`,
                                                   backgroundPosition:
                                                       getBackgroundPosition(
                                                           idx
@@ -279,8 +274,6 @@ export default function Puzzle() {
                                               key={idx}
                                               className="aspect-square rounded-none overflow-hidden transition-transform duration-200 select-none bg-gradient-to-br from-gray-100 to-gray-300 border-2 border-dashed border-blue-200 flex items-center justify-center"
                                               style={{
-                                                  width: 100,
-                                                  height: 100,
                                                   boxSizing: "border-box",
                                                   transition:
                                                       "box-shadow 0.2s, transform 0.2s",
@@ -302,12 +295,8 @@ export default function Puzzle() {
                                                   handleTileClick(idx)
                                               }
                                               style={{
-                                                  width: 100,
-                                                  height: 100,
                                                   backgroundImage: `url(${dogImage})`,
-                                                  backgroundSize: `${
-                                                      100 * gridSize
-                                                  }px ${100 * gridSize}px`,
+                                                  backgroundSize: `400px 400px`,
                                                   backgroundPosition:
                                                       getBackgroundPosition(
                                                           tile.index

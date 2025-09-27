@@ -3,6 +3,10 @@
   "/_error": "pages/_error.js",
   "/_document": "pages/_document.js",
   "/": "pages/index.js",
+  "/quiz": "pages/quiz.js",
+  "/memory": "pages/memory.js",
+  "/feed": "pages/feed.js",
   "/impostor": "pages/impostor.js",
-  "/feed": "pages/feed.js"
+  "/about": "pages/about.js",
+  "/puzzle": "pages/puzzle.js"
 }

@@ -25,10 +25,35 @@ globalThis.__BUILD_MANIFEST = {
       "static/chunks/main.js",
       "static/chunks/pages/_error.js"
     ],
+    "/about": [
+      "static/chunks/webpack.js",
+      "static/chunks/main.js",
+      "static/chunks/pages/about.js"
+    ],
     "/feed": [
       "static/chunks/webpack.js",
       "static/chunks/main.js",
       "static/chunks/pages/feed.js"
+    ],
+    "/impostor": [
+      "static/chunks/webpack.js",
+      "static/chunks/main.js",
+      "static/chunks/pages/impostor.js"
+    ],
+    "/memory": [
+      "static/chunks/webpack.js",
+      "static/chunks/main.js",
+      "static/chunks/pages/memory.js"
+    ],
+    "/puzzle": [
+      "static/chunks/webpack.js",
+      "static/chunks/main.js",
+      "static/chunks/pages/puzzle.js"
+    ],
+    "/quiz": [
+      "static/chunks/webpack.js",
+      "static/chunks/main.js",
+      "static/chunks/pages/quiz.js"
     ]
   },
   "ampFirstPages": []
