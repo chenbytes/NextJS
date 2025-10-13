@@ -3,6 +3,8 @@ import "../styles/globals.css";
 import { BgMusicProvider } from "./BgMusicProvider";
 import GameLayout from "../components/GameLayout";
 import Head from "next/head";
+import { UserProvider } from "../context/UserContext"; // ✅ import UserProvider
+import UsernamePrompt from "./UsernamePrompt";
 
 // Dog Head click effect
 function showDogHead(x, y) {
@@ -50,10 +52,13 @@ export default function App({ Component, pageProps }) {
     return (
         <>
             <Head>
-              <title>Jack, Fetch! - Dog Lover's Game</title>
+                <title>Jack, Fetch! - Dog Lover's Game</title>
             </Head>
             <BgMusicProvider>
-                {getLayout(<Component {...pageProps} />)}
+                <UserProvider>   {/* ✅ Wrap all pages in UserProvider */}
+                    <UsernamePrompt />
+                    {getLayout(<Component {...pageProps} />)}
+                </UserProvider>
             </BgMusicProvider>
         </>
     );

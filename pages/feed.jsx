@@ -31,6 +31,7 @@ export default function Feed() {
             const dogsData = response.data.map((dog, index) => ({
                 image: dog.image,
                 breed: dog.breed,
+                description: dog.description,
                 id: index,
             }));
             setDogs(dogsData);
@@ -40,6 +41,7 @@ export default function Feed() {
             const fallbackDogs = Array.from({ length: 50 }, (_, i) => ({
                 image: `https://placedog.net/400/400?random=${i}`,
                 breed: "Unknown",
+                description: "No description available.",
                 id: i,
             }));
             setDogs(fallbackDogs);
@@ -145,7 +147,7 @@ export default function Feed() {
 
             {selectedDog && (
                 <div
-                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm transition-all"
+                    className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm transition-all p-4"
                     onClick={() => {
                         playClick();
                         setSelectedDog(null);
@@ -154,11 +156,11 @@ export default function Feed() {
                     role="dialog"
                 >
                     <div
-                        className="relative bg-white/40 backdrop-blur-lg rounded-3xl shadow-2xl p-0 md:p-8 max-w-lg w-[90vw] flex flex-col items-center border border-blue-200"
+                        className="relative bg-white rounded-3xl shadow-2xl p-6 max-w-lg w-full max-h-[90vh] overflow-y-auto flex flex-col items-center"
                         onClick={(e) => e.stopPropagation()}
                     >
                         <button
-                            className="absolute top-3 right-3 text-white bg-black/40 hover:bg-black/70 rounded-full p-2 transition focus:outline-none focus:ring-2 focus:ring-blue-400"
+                            className="absolute top-4 right-4 text-gray-600 hover:text-gray-800 bg-gray-100 hover:bg-gray-200 rounded-full p-2 transition focus:outline-none focus:ring-2 focus:ring-blue-400 z-10"
                             onClick={() => {
                                 playClick();
                                 setSelectedDog(null);
@@ -171,7 +173,7 @@ export default function Feed() {
                                 viewBox="0 0 24 24"
                                 strokeWidth={2}
                                 stroke="currentColor"
-                                className="w-6 h-6"
+                                className="w-5 h-5"
                             >
                                 <path
                                     strokeLinecap="round"
@@ -180,29 +182,32 @@ export default function Feed() {
                                 />
                             </svg>
                         </button>
+                        
                         <img
                             src={selectedDog.image}
                             alt={selectedDog.breed}
-                            className="rounded-2xl w-full max-h-[60vh] object-contain bg-white/40 shadow-lg"
-                            style={{
-                                boxShadow: "0 8px 32px 0 rgba(33,156,217,0.18)",
-                            }}
+                            className="rounded-2xl w-full max-h-[50vh] object-cover shadow-lg mb-4"
                         />
-                        <div className="w-full text-center py-4">
-                            <span className="text-lg font-bold text-gray-800 bg-white/70 px-4 py-2 rounded-2xl shadow">
+                        
+                        <div className="w-full text-center mb-4">
+                            <h3 className="text-2xl font-bold text-gray-800 mb-3">
                                 {selectedDog.breed}
-                            </span>
+                            </h3>
                         </div>
 
-                        <div className="w-full px-4 pb-4">
+                        <div className="w-full bg-gray-50 rounded-2xl p-4 space-y-3">
                             {selectedDog.age && (
-                                <div className="text-gray-700 text-sm mb-2">
-                                    <strong>Age:</strong> {selectedDog.age}
+                                <div className="flex justify-between items-center border-b border-gray-200 pb-2">
+                                    <span className="font-semibold text-gray-700">Age:</span>
+                                    <span className="text-gray-800">{selectedDog.age}</span>
                                 </div>
                             )}
                             {selectedDog.description && (
-                                <div className="text-gray-600 text-sm">
-                                    {selectedDog.description}
+                                <div>
+                                    <h4 className="font-semibold text-gray-700 mb-2">Description:</h4>
+                                    <p className="text-gray-800 leading-relaxed text-sm">
+                                        {selectedDog.description}
+                                    </p>
                                 </div>
                             )}
                         </div>

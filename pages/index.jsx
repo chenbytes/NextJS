@@ -3,9 +3,11 @@ import Link from "next/link";
 import Head from "next/head";
 import { useBgMusic } from "./BgMusicProvider";
 import GameLayout from "../components/GameLayout";
+import { useUser } from "../context/UserContext";
 
 export default function Home() {
     const { clickSoundEnabled } = useBgMusic();
+    const { username, isInitialized } = useUser();
 
     const clickAudio = React.useRef(null);
     React.useEffect(() => {
@@ -178,6 +180,32 @@ export default function Home() {
                 <link rel="icon" href="/favicon.png" />
             </Head>
             <section className="flex flex-col items-center justify-center w-full px-2 sm:px-4 md:px-8">
+                {/* Welcome Section - Only show when user is initialized and has username */}
+                {isInitialized && username && (
+                    <div className="w-full max-w-md mx-auto mb-6 sm:mb-8">
+                        <div className="bg-gradient-to-r from-[#219cd9]/10 to-blue-100/50 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-lg border border-blue-200 text-center">
+                            <h3 className="text-xl sm:text-2xl font-bold text-[#219cd9] mb-2">
+                                Welcome back, {username}! 
+                            </h3>
+                            <p className="text-gray-600">
+                                Ready to have some pawsome fun?
+                            </p>
+                        </div>
+                    </div>
+                )}
+
+                {/* Loading state when initializing */}
+                {!isInitialized && (
+                    <div className="w-full max-w-md mx-auto mb-6 sm:mb-8">
+                        <div className="bg-white/80 backdrop-blur-sm rounded-2xl p-4 sm:p-6 shadow-lg border border-blue-100 text-center">
+                            <div className="flex items-center justify-center space-x-2">
+                                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-[#219cd9]"></div>
+                                <span className="text-gray-600">Loading your profile...</span>
+                            </div>
+                        </div>
+                    </div>
+                )}
+
                 <div className="w-full max-w-2xl text-center mb-4 sm:mb-6 md:mb-10 relative pt-16 sm:pt-0">
                     {/* Bubble for mobile */}
                     <div className="block sm:hidden absolute left-[60%] -translate-x-1/2 -top-4 z-50 w-[90%] max-w-[400px]">
@@ -232,87 +260,89 @@ export default function Home() {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 md:gap-6 lg:gap-8 w-full max-w-6xl mx-auto px-3 sm:px-4">
+                <div className="game-grid w-full max-w-6xl mx-auto px-6 sm:px-8 md:px-12">
                     <Link
                         href="/quiz"
                         onClick={playClick}
-                        className="group bg-white/70 border border-blue-100 rounded-[2rem] shadow-[0_8px_32px_0_rgba(33,156,217,0.18)] p-4 sm:p-6 md:p-8 flex flex-col items-center justify-center transition-all duration-500 hover:bg-gradient-to-br hover:from-white hover:to-[#219cd9]/20 hover:scale-105 hover:shadow-[0_16px_48px_0_rgba(33,156,217,0.22)] hover:border-[#219cd9]/30 backdrop-blur-lg animate-cardIn card-hover"
+                        className="group bg-white/70 border border-blue-100 rounded-[2rem] shadow-[0_8px_32px_0_rgba(33,156,217,0.18)] p-3 sm:p-4 md:p-6 flex flex-col items-center justify-center transition-all duration-500 hover:bg-gradient-to-br hover:from-white hover:to-[#219cd9]/20 hover:scale-105 hover:shadow-[0_16px_48px_0_rgba(33,156,217,0.22)] hover:border-[#219cd9]/30 backdrop-blur-lg animate-cardIn card-hover aspect-square min-h-[160px] sm:min-h-[170px] md:min-h-[180px]"
                         style={{ animationDelay: "0.1s" }}
                     >
-                        <span className="mb-2 sm:mb-4 text-4xl sm:text-5xl md:text-6xl transition-all duration-300 group-hover:scale-125 group-hover:-rotate-6 group-hover:drop-shadow-xl">
+                        <span className="mb-2 sm:mb-4 text-4xl sm:text-5xl md:text-6xl transition-all duration-300 group-hover:scale-125 group_hover:-rotate-6 group-hover:drop-shadow-xl">
                             🐶
                         </span>
-                        <span className="text-lg sm:text-xl font-bold text-[#219cd9] mb-1 sm:mb-2 tracking-wide group-hover:text-[#0f87c5] transition-all">
+                        <span className="text-lg sm:text-xl font-bold text-[#219cd9] mb-1 sm:mb-2 tracking-wide group-hover:text-[#0f87c5] transition-all text-center">
                             Guess the Breed
                         </span>
-                        <span className="text-xs sm:text-sm text-gray-500 transition-all group-hover:text-gray-700">
+                        <span className="text-xs sm:text-sm text-gray-500 transition-all group-hover:text-gray-700 text-center leading-tight">
                             Test your dog breed knowledge!
                         </span>
                     </Link>
                     <Link
                         href="/memory"
                         onClick={playClick}
-                        className="group bg-white/70 border border-blue-100 rounded-[2rem] shadow-[0_8px_32px_0_rgba(33,156,217,0.18)] p-4 sm:p-6 md:p-8 flex flex-col items-center justify-center transition-all duration-500 hover:bg-gradient-to-br hover:from-white hover:to-[#219cd9]/20 hover:scale-105 hover:shadow-[0_16px_48px_0_rgba(33,156,217,0.22)] hover:border-[#219cd9]/30 backdrop-blur-lg animate-cardIn card-hover"
+                        className="group bg-white/70 border border-blue-100 rounded-[2rem] shadow-[0_8px_32px_0_rgba(33,156,217,0.18)] p-3 sm:p-4 md:p-6 flex flex-col items-center justify-center transition-all duration-500 hover:bg-gradient-to-br hover:from-white hover:to-[#219cd9]/20 hover:scale-105 hover:shadow-[0_16px_48px_0_rgba(33,156,217,0.22)] hover:border-[#219cd9]/30 backdrop-blur-lg animate-cardIn card-hover aspect-square min-h-[160px] sm:min-h-[170px] md:min-h-[180px]"
                         style={{ animationDelay: "0.2s" }}
                     >
                         <span className="mb-2 sm:mb-4 text-4xl sm:text-5xl md:text-6xl transition-all duration-300 group-hover:scale-125 group_hover:rotate-6 group-hover:drop-shadow-xl">
                             🦴
                         </span>
-                        <span className="text-lg sm:text-xl font-bold text-[#219cd9] mb-1 sm:mb-2 tracking-wide group-hover:text-[#0f87c5] transition-all">
+                        <span className="text-lg sm:text-xl font-bold text-[#219cd9] mb-1 sm:mb-2 tracking-wide group-hover:text-[#0f87c5] transition-all text-center">
                             Memory Game
                         </span>
-                        <span className="text-xs sm:text-sm text-gray-500 transition-all group-hover:text-gray-700">
+                        <span className="text-xs sm:text-sm text-gray-500 transition-all group-hover:text-gray-700 text-center leading-tight">
                             Match the pups and win!
                         </span>
                     </Link>
                     <Link
                         href="/feed"
                         onClick={playClick}
-                        className="group bg-white/70 border border-blue-100 rounded-[2rem] shadow-[0_8px_32px_0_rgba(33,156,217,0.18)] p-4 sm:p-6 md:p-8 flex flex-col items-center justify-center transition-all duration-500 hover:bg-gradient-to-br hover:from-white hover:to-[#219cd9]/20 hover:scale-105 hover:shadow-[0_16px_48px_0_rgba(33,156,217,0.22)] hover:border-[#219cd9]/30 backdrop-blur-lg animate-cardIn card-hover"
+                        className="group bg-white/70 border border-blue-100 rounded-[2rem] shadow-[0_8px_32px_0_rgba(33,156,217,0.18)] p-3 sm:p-4 md:p-6 flex flex-col items-center justify-center transition-all duration-500 hover:bg-gradient-to-br hover:from-white hover:to-[#219cd9]/20 hover:scale-105 hover:shadow-[0_16px_48px_0_rgba(33,156,217,0.22)] hover:border-[#219cd9]/30 backdrop-blur-lg animate-cardIn card-hover aspect-square min-h-[160px] sm:min-h-[170px] md:min-h-[180px]"
                         style={{ animationDelay: "0.3s" }}
                     >
-                        <span className="mb-2 sm:mb-4 text-4xl sm:text-5xl md:text-6xl transition-all duration-300 group-hover:scale-125 group_hover:-rotate-6 group-hover:drop-shadow-xl">
+                        <span className="mb-2 sm:mb-4 text-4xl sm:text-5xl md:text-6xl transition-all duration-300 group_hover:-rotate-6 group-hover:drop-shadow-xl">
                             📸
                         </span>
-                        <span className="text-lg sm:text-xl font-bold text-[#219cd9] mb-1 sm:mb-2 tracking-wide group-hover:text-[#0f87c5] transition-all">
+                        <span className="text-lg sm:text-xl font-bold text-[#219cd9] mb-1 sm:mb-2 tracking-wide group-hover:text-[#0f87c5] transition-all text-center">
                             Doggo Feed
                         </span>
-                        <span className="text-xs sm:text-sm text-gray-500 transition-all group-hover:text-gray-700">
+                        <span className="text-xs sm:text-sm text-gray-500 transition-all group-hover:text-gray-700 text-center leading-tight">
                             Instagram-style dog photos with breed captions!
                         </span>
                     </Link>
-                    <Link
-                        href="/puzzle"
-                        onClick={playClick}
-                        className="group bg-white/70 border border-blue-100 rounded-[2rem] shadow-[0_8px_32px_0_rgba(33,156,217,0.18)] p-4 sm:p-6 md:p-8 flex flex-col items-center justify-center transition-all duration-500 hover:bg-gradient-to-br hover:from-white hover:to-[#219cd9]/20 hover:scale-105 hover:shadow-[0_16px_48px_0_rgba(33,156,217,0.22)] hover:border-[#219cd9]/30 backdrop-blur-lg animate-cardIn card-hover"
-                        style={{ animationDelay: "0.4s" }}
-                    >
-                        <span className="mb-2 sm:mb-4 text-4xl sm:text-5xl md:text-6xl transition-all duration-300 group-hover:scale-125 group_hover:rotate-6 group-hover:drop-shadow-xl">
-                            🧩
-                        </span>
-                        <span className="text-lg sm:text-xl font-bold text-[#219cd9] mb-1 sm:mb-2 tracking-wide group-hover:text-[#0f87c5] transition-all">
-                            Dog Puzzle
-                        </span>
-                        <span className="text-xs sm:text-sm text-gray-500 transition-all group-hover:text-gray-700">
-                            Arrange the pieces to solve the dog photo!
-                        </span>
-                    </Link>
-                    <Link
-                        href="/impostor"
-                        onClick={playClick}
-                        className="group bg-white/70 border border-blue-100 rounded-[2rem] shadow-[0_8px_32px_0_rgba(33,156,217,0.18)] p-4 sm:p-6 md:p-8 flex flex-col items-center justify-center transition-all duration-500 hover:bg-gradient-to-br hover:from-white hover:to-[#219cd9]/20 hover:scale-105 hover:shadow-[0_16px_48px_0_rgba(33,156,217,0.22)] hover:border-[#219cd9]/30 backdrop-blur-lg animate-cardIn card-hover"
-                        style={{ animationDelay: "0.5s" }}
-                    >
-                        <span className="mb-2 sm:mb-4 text-4xl sm:text-5xl md:text-6xl transition-all duration-300 group-hover:scale-125 group_hover:-rotate-6 group-hover:drop-shadow-xl">
-                            🕵️‍♂️
-                        </span>
-                        <span className="text-lg sm:text-xl font-bold text-[#219cd9] mb-1 sm:mb-2 tracking-wide group-hover:text-[#0f87c5] transition-all">
-                            Spot the Impostor
-                        </span>
-                        <span className="text-xs sm:text-sm text-gray-500 transition-all group-hover:text-gray-700">
-                            Find the dog that doesn't match the breed!
-                        </span>
-                    </Link>
+                    <div className="bottom-row">
+                        <Link
+                            href="/puzzle"
+                            onClick={playClick}
+                            className="group bg-white/70 border border-blue-100 rounded-[2rem] shadow-[0_8px_32px_0_rgba(33,156,217,0.18)] p-3 sm:p-4 md:p-6 flex flex-col items-center justify-center transition-all duration-500 hover:bg-gradient-to-br hover:from-white hover:to-[#219cd9]/20 hover:scale-105 hover:shadow-[0_16px_48px_0_rgba(33,156,217,0.22)] hover:border-[#219cd9]/30 backdrop-blur-lg animate-cardIn card-hover aspect-square min-h-[160px] sm:min-h-[170px] md:min-h-[180px]"
+                            style={{ animationDelay: "0.4s" }}
+                        >
+                            <span className="mb-2 sm:mb-4 text-4xl sm:text-5xl md:text-6xl transition-all duration-300 group_hover:rotate-6 group-hover:drop-shadow-xl">
+                                🧩
+                            </span>
+                            <span className="text-lg sm:text-xl font-bold text-[#219cd9] mb-1 sm:mb-2 tracking-wide group-hover:text-[#0f87c5] transition-all text-center">
+                                Dog Puzzle
+                            </span>
+                            <span className="text-xs sm:text-sm text-gray-500 transition-all group-hover:text-gray-700 text-center leading-tight">
+                                Arrange the pieces to solve the dog photo!
+                            </span>
+                        </Link>
+                        <Link
+                            href="/impostor"
+                            onClick={playClick}
+                            className="group bg-white/70 border border-blue-100 rounded-[2rem] shadow-[0_8px_32px_0_rgba(33,156,217,0.18)] p-3 sm:p-4 md:p-6 flex flex-col items-center justify-center transition-all duration-500 hover:bg-gradient-to-br hover:from-white hover:to-[#219cd9]/20 hover:scale-105 hover:shadow-[0_16px_48px_0_rgba(33,156,217,0.22)] hover:border-[#219cd9]/30 backdrop-blur-lg animate-cardIn card-hover aspect-square min-h-[160px] sm:min-h-[170px] md:min-h-[180px]"
+                            style={{ animationDelay: "0.5s" }}
+                        >
+                            <span className="mb-2 sm:mb-4 text-4xl sm:text-5xl md:text-6xl transition-all duration-300 group_hover:-rotate-6 group-hover:drop-shadow-xl">
+                                🕵️‍♂️
+                            </span>
+                            <span className="text-lg sm:text-xl font-bold text-[#219cd9] mb-1 sm:mb-2 tracking-wide group-hover:text-[#0f87c5] transition-all text-center">
+                                Spot the Impostor
+                            </span>
+                            <span className="text-xs sm:text-sm text-gray-500 transition-all group-hover:text-gray-700 text-center leading-tight">
+                                Find the dog that doesn't match the breed!
+                            </span>
+                        </Link>
+                    </div>
                 </div>
             </section>
             <style>{`
@@ -404,6 +434,75 @@ export default function Home() {
             @media (pointer: fine) {
                 .card-hover:hover {
                     transform: translateY(-10px) perspective(1000px) rotateX(10deg);
+                }
+            }
+
+            .game-grid {
+                display: grid;
+                grid-template-columns: repeat(1, 1fr);
+                gap: 16px;
+                justify-items: center;
+            }
+            
+            .game-grid > * {
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            @media (min-width: 640px) {
+                .game-grid {
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 20px;
+                }
+                .game-grid > * {
+                    width: 250px;
+                }
+            }
+            
+            @media (min-width: 768px) {
+                .game-grid {
+                    grid-template-columns: repeat(3, 1fr);
+                    gap: 24px;
+                }
+            }
+            
+            .bottom-row {
+                grid-column: 1 / -1;
+                display: flex;
+                justify-content: center;
+                align-items: flex-start;
+                gap: 24px;
+                flex-wrap: nowrap;
+                margin-top: 8px;
+            }
+            
+            .bottom-row > * {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 250px;
+            }
+            
+            @media (min-width: 640px) {
+                .bottom-row {
+                    gap: 32px;
+                    flex-wrap: nowrap;
+                }
+                .bottom-row > * {
+                    width: 250px;
+                    max-width: 250px;
+                    flex: 0 0 250px;
+                }
+            }
+            
+            @media (min-width: 768px) {
+                .bottom-row {
+                    gap: 40px;
+                    margin-top: 16px;
+                    flex-wrap: nowrap;
+                }
+                .bottom-row > * {
+                    width: 250px;
+                    flex: 0 0 250px;
                 }
             }
         `}</style>

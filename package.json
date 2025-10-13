@@ -13,8 +13,12 @@
   "license": "ISC",
   "description": "",
   "dependencies": {
+    "@types/js-cookie": "^3.0.6",
     "axios": "^1.12.2",
+    "dotenv": "^17.2.3",
     "express": "^4.21.2",
+    "js-cookie": "^3.0.5",
+    "mysql2": "^3.15.1",
     "next": "^15.5.4",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",

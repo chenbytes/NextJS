@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from "react";
 import GameLayout from "../components/GameLayout";
+import GameResult from "../components/GameResult";
 import axios from "axios";
 
 function shuffle(array) {
@@ -26,6 +27,9 @@ export default function Quiz() {
     const [totalQuestions, setTotalQuestions] = useState(10);
     const [quizStarted, setQuizStarted] = useState(false);
     const [imageLoaded, setImageLoaded] = useState(false);
+    const [startTime, setStartTime] = useState(null);
+    const [completionTime, setCompletionTime] = useState(null);
+    const [showInstructions, setShowInstructions] = useState(true);
     const timerRef = useRef();
     const correctAudio = useRef(null);
     const wrongAudio = useRef(null);
@@ -47,12 +51,24 @@ export default function Quiz() {
             setChoices(data.choices);
         } catch (error) {
             console.error("Error fetching quiz data:", error);
-            // Fallback data in case of API failure
+            // Enhanced fallback data with multiple breeds and sample images
+            const fallbackBreeds = [
+                'golden retriever', 'labrador', 'poodle', 'bulldog', 
+                'german shepherd', 'border collie', 'husky', 'beagle',
+                'french bulldog', 'rottweiler', 'dachshund', 'chihuahua'
+            ];
+            
+            // Randomly select 4 breeds for choices
+            const shuffledBreeds = shuffle([...fallbackBreeds]);
+            const selectedBreeds = shuffledBreeds.slice(0, 4);
+            const correctBreed = selectedBreeds[0];
+            
+            // Use placeholder images or local images if available
             setDog({ 
-                image: '/images/fallback-dog.jpg', 
-                breed: 'golden retriever' 
+                image: `https://via.placeholder.com/300x300/FFB347/FFFFFF?text=${encodeURIComponent(correctBreed.replace(' ', '+'))}`, 
+                breed: correctBreed 
             });
-            setChoices(['golden retriever', 'labrador', 'poodle', 'bulldog']);
+            setChoices(selectedBreeds);
             setMode("image-to-breed");
         }
         setLoading(false);
@@ -156,6 +172,7 @@ export default function Quiz() {
             clearInterval(timerRef.current);
         } else {
             setFinished(true);
+            setCompletionTime(startTime ? Date.now() - startTime : null);
             setTimer(15);
             clearInterval(timerRef.current);
         }
@@ -205,72 +222,175 @@ export default function Quiz() {
             />
             <audio ref={wrongAudio} src="/audio/wrong.mp3" preload="auto" />
             <div className="min-h-screen pt-2 pb-4 px-2 sm:px-4 flex flex-col items-center">
-                <h2 className="text-xl sm:text-2xl md:text-4xl font-extrabold mb-2 sm:mb-3 text-center text-gray-800 drop-shadow flex items-center justify-center gap-2">
-                    Guess the Breed
-                </h2>
+                <div className="flex items-center justify-center gap-3 mb-2 sm:mb-3">
+                    <h2 className="text-xl sm:text-2xl md:text-4xl font-extrabold text-center text-gray-800 drop-shadow">
+                        Guess the Breed
+                    </h2>
+                    <button
+                        onClick={() => setShowInstructions(true)}
+                        className="p-2 bg-blue-100 hover:bg-blue-200 rounded-full text-blue-600 hover:text-blue-800 transition-all duration-200"
+                        title="Show instructions"
+                    >
+                        ❓
+                    </button>
+                </div>
                 {!quizStarted ? (
-                    <div className="flex flex-col items-center justify-center min-h-[220px] bg-gradient-to-br from-[#fbeee6] via-[#fdf6f0] to-white rounded-[20px] shadow-lg p-4 sm:p-8 md:p-12 border-2 border-orange-200 w-full max-w-lg mx-auto">
-                        <div className="mb-6 sm:mb-8 text-xl sm:text-2xl md:text-3xl font-extrabold text-center text-orange-700">
-                            How many questions can your inner pup handle?
-                        </div>
-                        <div className="mb-6 sm:mb-8 grid grid-cols-2 sm:flex sm:flex-row gap-3 sm:gap-6">
-                            {[10, 15, 20, 30].map((num) => (
-                                <button
-                                    key={num}
-                                    className={`w-16 sm:w-20 h-12 sm:h-16 rounded-xl sm:rounded-2xl text-xl sm:text-2xl font-bold shadow-md border-2 transition-all duration-200
+                    <>
+                        {/* Instructions Modal */}
+                        {showInstructions && (
+                            <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+                                <div className="bg-white rounded-2xl shadow-2xl p-6 sm:p-8 border border-gray-200 w-full max-w-md mx-auto relative max-h-[90vh] overflow-y-auto">
+                                    <button
+                                        onClick={() => setShowInstructions(false)}
+                                        className="absolute top-4 right-4 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center text-gray-500 hover:text-gray-700 transition-all duration-200 text-lg font-medium"
+                                    >
+                                        ×
+                                    </button>
+                                    
+                                    <div className="text-center mb-6">
+                                        <div className="w-16 h-16 bg-gradient-to-br from-orange-400 to-pink-400 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl">
+                                            🐕
+                                        </div>
+                                        <h3 className="text-2xl font-bold text-gray-800 mb-2">
+                                            How to Play
+                                        </h3>
+                                        <p className="text-gray-600">
+                                            Test your dog breed knowledge!
+                                        </p>
+                                    </div>
+
+                                    <div className="space-y-4 mb-6">
+                                        <div className="flex items-start gap-3">
+                                            <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                <span className="text-blue-600 text-sm font-bold">1</span>
+                                            </div>
+                                            <div>
+                                                <p className="text-gray-700 leading-relaxed">
+                                                    You'll see either a <span className="font-semibold text-orange-600">dog photo</span> or a <span className="font-semibold text-orange-600">breed name</span>
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-start gap-3">
+                                            <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                <span className="text-green-600 text-sm font-bold">2</span>
+                                            </div>
+                                            <div>
+                                                <p className="text-gray-700 leading-relaxed">
+                                                    Choose the correct match from <span className="font-semibold text-green-600">four options</span>
+                                                </p>
+                                            </div>
+                                        </div>
+
+                                        <div className="flex items-start gap-3">
+                                            <div className="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                                                <span className="text-purple-600 text-sm font-bold">3</span>
+                                            </div>
+                                            <div>
+                                                <p className="text-gray-700 leading-relaxed">
+                                                    You have <span className="font-semibold text-purple-600">15 seconds</span> per question
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div className="bg-gradient-to-r from-orange-50 to-pink-50 rounded-xl p-4 mb-6 border border-orange-200">
+                                        <p className="text-center text-orange-700 font-medium">
+                                            Ready to become the ultimate dog expert?
+                                        </p>
+                                    </div>
+
+                                    <div className="flex justify-center">
+                                        <button
+                                            onClick={() => setShowInstructions(false)}
+                                            className="px-8 py-3 bg-gradient-to-r from-orange-400 to-pink-400 text-white rounded-xl font-bold shadow-lg hover:scale-105 hover:shadow-xl transition-all duration-200"
+                                        >
+                                            Let's Play!
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        )}
+                        
+                        {/* Quiz Setup Section */}
+                        <div className="bg-gradient-to-br from-[#fbeee6] via-[#fdf6f0] to-white rounded-[20px] shadow-lg p-4 sm:p-8 md:p-12 border-2 border-orange-200 w-full max-w-lg mx-auto">
+                            <div className="mb-6 sm:mb-8 text-xl sm:text-2xl md:text-3xl font-extrabold text-center text-orange-700">
+                                How many questions can your inner pup handle?
+                            </div>
+                            <div className="mb-6 sm:mb-8 grid grid-cols-2 sm:flex sm:flex-row gap-3 sm:gap-6">
+                                {[10, 15, 20, 30].map((num) => (
+                                    <button
+                                        key={num}
+                                        className={`w-16 sm:w-20 h-12 sm:h-16 rounded-xl sm:rounded-2xl text-xl sm:text-2xl font-bold shadow-md border-2 transition-all duration-200
                       ${
                           totalQuestions === num
                               ? "bg-orange-100 text-orange-700 border-orange-300 ring-4 ring-orange-200 scale-105"
                               : "bg-white text-orange-700 border-orange-200 hover:bg-orange-50 hover:scale-105 hover:shadow-lg"
                       }`}
-                                    onClick={() => setTotalQuestions(num)}
-                                >
-                                    {num}
-                                    {totalQuestions === num && (
-                                        <span className="absolute -top-3 -right-3 bg-green-300 text-white text-xs px-2 py-1 rounded-full shadow font-semibold animate-bounce">
-                                            ✓
-                                        </span>
-                                    )}
-                                </button>
-                            ))}
+                                        onClick={() => setTotalQuestions(num)}
+                                    >
+                                        {num}
+                                        {totalQuestions === num && (
+                                            <span className="absolute -top-3 -right-3 bg-green-300 text-white text-xs px-2 py-1 rounded-full shadow font-semibold animate-bounce">
+                                                ✓
+                                            </span>
+                                        )}
+                                    </button>
+                                ))}
+                            </div>
+                            <button
+                                className="mt-4 sm:mt-8 w-full px-6 sm:px-8 py-3 sm:py-4 bg-orange-400 text-white rounded-xl sm:rounded-2xl text-lg sm:text-xl font-bold shadow hover:scale-105 hover:bg-orange-500 transition-all duration-200"
+                                onClick={() => {
+                                    setScore(0);
+                                    setQuestion(1);
+                                    setFinished(false);
+                                    setQuizStarted(true);
+                                    setStartTime(Date.now());
+                                }}
+                            >
+                                Start Quiz
+                            </button>
                         </div>
-                        <button
-                            className="mt-4 sm:mt-8 px-6 sm:px-8 py-3 sm:py-4 bg-orange-400 text-white rounded-xl sm:rounded-2xl text-lg sm:text-xl font-bold shadow hover:scale-105 hover:bg-orange-500 transition-all duration-200"
-                            onClick={() => {
-                                setScore(0);
-                                setQuestion(1);
-                                setFinished(false);
-                                setQuizStarted(true);
-                            }}
-                        >
-                            Start Quiz
-                        </button>
-                    </div>
+                    </>
                 ) : finished ? (
-                    <div className="flex flex-col items-center justify-center min-h-[220px] bg-gradient-to-br from-[#e6f7fb] via-white to-[#f0f7fd] rounded-[20px] shadow-lg p-4 sm:p-8 md:p-12 border-4 border-green-200 w-full max-w-lg mx-auto">
-                        <div className="mb-6 text-2xl md:text-3xl font-bold text-green-600 text-center animate-fade-in">
-                            🎉 Congratulations! 🎉
+                    <div className="space-y-6">
+                        <div className="flex flex-col items-center justify-center min-h-[220px] bg-gradient-to-br from-[#e6f7fb] via-white to-[#f0f7fd] rounded-[20px] shadow-lg p-4 sm:p-8 md:p-12 border-4 border-green-200 w-full max-w-lg mx-auto">
+                            <div className="mb-6 text-2xl md:text-3xl font-bold text-green-600 text-center animate-fade-in">
+                                🎉 Congratulations! 🎉
+                            </div>
+                            <div className="mb-4 text-xl md:text-2xl text-center text-green-700">
+                                You scored {score} out of {totalQuestions}!
+                            </div>
+                            <div className="mb-6 text-base md:text-lg text-center text-gray-800 font-semibold">
+                                {getFunMessage(score)}
+                            </div>
+                            <button
+                                className="mt-8 px-7 py-3 bg-gradient-to-r from-green-400 to-blue-400 text-white rounded-xl text-lg md:text-xl font-bold shadow-lg hover:scale-105 hover:from-blue-400 hover:to-green-400 transition-all duration-200"
+                                onClick={() => {
+                                    setScore(0);
+                                    setQuestion(1);
+                                    setFinished(false);
+                                    setQuizStarted(false);
+                                    setStartTime(null);
+                                    setCompletionTime(null);
+                                    setShowInstructions(true);
+                                }}
+                            >
+                                <span role="img" aria-label="restart">
+                                    🔄
+                                </span>{" "}
+                                Restart Quiz
+                            </button>
                         </div>
-                        <div className="mb-4 text-xl md:text-2xl text-center text-green-700">
-                            You scored {score} out of {totalQuestions}!
-                        </div>
-                        <div className="mb-6 text-base md:text-lg text-center text-gray-800 font-semibold">
-                            {getFunMessage(score)}
-                        </div>
-                        <button
-                            className="mt-8 px-7 py-3 bg-gradient-to-r from-green-400 to-blue-400 text-white rounded-xl text-lg md:text-xl font-bold shadow-lg hover:scale-105 hover:from-blue-400 hover:to-green-400 transition-all duration-200"
-                            onClick={() => {
-                                setScore(0);
-                                setQuestion(1);
-                                setFinished(false);
-                                setQuizStarted(false);
-                            }}
-                        >
-                            <span role="img" aria-label="restart">
-                                🔄
-                            </span>{" "}
-                            Restart Quiz
-                        </button>
+                        
+                        {/* Score saving component */}
+                        <GameResult
+                            gameType="quiz"
+                            score={score}
+                            difficulty="normal"
+                            timeCompleted={completionTime}
+                            className="max-w-lg mx-auto"
+                        />
                     </div>
                 ) : (
                     <>
@@ -574,7 +694,7 @@ export default function Quiz() {
                                                     <span>Wrong!</span>
                                                 )}
                                             {selected === "__timeout__" && (
-                                                <span>⏰ Time's up!</span>
+                                                <span> Time's up!</span>
                                             )}
                                             <button
                                                 className="mt-2 px-5 py-2 bg-orange-500 text-white rounded-lg text-lg font-bold shadow hover:scale-105 hover:bg-orange-600 transition-all duration-200"
@@ -604,4 +724,3 @@ export default function Quiz() {
         </GameLayout>
     );
 }
-  

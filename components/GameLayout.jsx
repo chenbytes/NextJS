@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { useBgMusic } from "../pages/BgMusicProvider";
+import UserProfileManager from "../pages/UserProfileManager";
 
 const PawSVG = ({ className }) => (
     <svg
@@ -51,20 +52,27 @@ export default function GameLayout({ children }) {
     const { openSettings } = useBgMusic();
     return (
         <div className="relative min-h-screen flex flex-col bg-gradient-to-br from-white via-blue-50 to-blue-100 text-gray-900">
-            {/* Background decorations - reduced quantity for cleaner look */}
+            {/* Background decorations */}
             <div className="pointer-events-none absolute inset-0 z-0">
-                {/* Fewer, more strategic paw SVGs */}
                 <PawSVG className="paw absolute left-4 top-16 animate-pawFloat opacity-20 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12" />
                 <PawSVG className="paw absolute right-8 top-1/3 animate-pawFloat3 opacity-15 w-8 h-8 sm:w-10 sm:h-10 md:w-10 md:h-10" />
                 <PawSVG className="paw absolute left-1/4 bottom-20 animate-pawFloat4 opacity-20 w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 hidden sm:block" />
                 <PawSVG className="paw absolute right-1/4 bottom-16 animate-pawFloat5 opacity-15 w-12 h-12 sm:w-16 sm:h-16 md:w-18 md:h-18 hidden md:block" />
+                <PawSVG className="paw absolute left-12 top-1/2 animate-pawFloat2 opacity-18 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10" />
+                <PawSVG className="paw absolute right-16 top-20 animate-pawFloat6 opacity-12 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12" />
+                <PawSVG className="paw absolute left-1/3 top-24 animate-pawFloat7 opacity-16 w-7 h-7 sm:w-9 sm:h-9 md:w-11 md:h-11" />
+                <PawSVG className="paw absolute right-1/3 bottom-32 animate-pawFloat8 opacity-14 w-9 h-9 sm:w-11 sm:h-11 md:w-13 md:h-13 hidden sm:block" />
+                <PawSVG className="paw absolute left-2/3 top-12 animate-pawFloat9 opacity-10 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10" />
+                <PawSVG className="paw absolute right-2/3 bottom-8 animate-pawFloat opacity-17 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 hidden sm:block" />
+                <PawSVG className="paw absolute left-16 bottom-40 animate-pawFloat2 opacity-13 w-7 h-7 sm:w-9 sm:h-9 md:w-11 md:h-11" />
+                <PawSVG className="paw absolute right-12 top-2/3 animate-pawFloat3 opacity-19 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10" />
 
-                {/* Fewer dog SVGs */}
+                {/* Dog SVGs */}
                 <DogSVG className="dog absolute left-4 bottom-4 w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 animate-dogBounce opacity-60" />
                 <DogSVG className="dog absolute right-6 top-1/2 w-10 h-10 sm:w-14 sm:h-14 md:w-16 md:h-16 animate-dogBounce2 opacity-50 hidden sm:block" />
             </div>
             {/* Header */}
-            <header className="sticky top-0 z-10 bg-[#219cd9] bg-opacity-95 shadow-lg flex items-center px-2 py-2 sm:px-4 sm:py-2 md:px-8 md:py-4">
+            <header className="sticky top-0 z-50 bg-[#219cd9] bg-opacity-95 shadow-lg flex items-center px-2 py-2 sm:px-4 sm:py-2 md:px-8 md:py-4">
                 <img
                     src="/images/logo.png"
                     alt="Jack, Fetch! Logo"
@@ -76,7 +84,8 @@ export default function GameLayout({ children }) {
                 >
                     Jack, Fetch!
                 </h1>
-                <div className="ml-auto flex gap-1 sm:gap-2">
+                <div className="ml-auto flex gap-1 sm:gap-2 items-center relative">
+                    <UserProfileManager className="mr-2 relative" />
                     <Link
                         href="/"
                         prefetch={true}
@@ -86,6 +95,16 @@ export default function GameLayout({ children }) {
                             🏠
                         </span>
                         <span className="hidden md:inline">Home</span>
+                    </Link>
+                    <Link
+                        href="/leaderboards"
+                        prefetch={true}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/20 text-white font-bold shadow hover:bg-white/40 transition"
+                    >
+                        <span role="img" aria-label="Leaderboards" className="text-xl">
+                            🏆
+                        </span>
+                        <span className="hidden md:inline">Leaderboards</span>
                     </Link>
                     <Link
                         href="/about"
